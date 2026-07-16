@@ -20,7 +20,7 @@ from google.colab.output import eval_js
 from base64 import b64decode
 import time
 
-print("⚛️ INITIALIZING 16-QUBIT CLASSIFIER...")
+print("INITIALIZING 16-QUBIT CLASSIFIER...")
 
 # 1. QUANTUM CIRCUIT (4x4 Image Processor)
 n_qubits = 16
@@ -98,7 +98,7 @@ model = QuantumNet()
 optimizer = optim.Adam(model.parameters(), lr=0.1)
 loss_fn = nn.BCELoss()
 
-print("✅ SYSTEM READY.")
+print("SYSTEM READY.")
 
 # --- PHASE 2: GATHERING REAL DATA ---
 X_train = []
@@ -114,10 +114,10 @@ for i in range(10):
     y_train.append(0.0)
     time.sleep(1) # Small pause between photos
 
-print("\n✅ CLASS 0 DONE. Prepare for Class 1.")
+print("\nCLASS 0 DONE. Prepare for Class 1.")
 
 # --- CLASS 1 COLLECTION ---
-input("📸 PRESS ENTER to start capturing CLASS 1 (e.g., YOUR HAND / EMPTY WALL)...")
+input("PRESS ENTER to start capturing CLASS 1 (e.g., YOUR HAND / EMPTY WALL)...")
 for i in range(10):
     print(f"Capturing Class 1 (Image {i+1}/10)...")
     fname = take_photo()
@@ -137,7 +137,7 @@ import umap
 import plotly.express as px
 import pandas as pd
 
-print("⚛️ MAPPING QUANTUM DECISION SPACE...")
+print("MAPPING QUANTUM DECISION SPACE...")
 
 # 1. Get Quantum Features for ALL images
 # We extract the hidden quantum states for your 20 photos
@@ -173,7 +173,7 @@ fig.update_layout(template="plotly_dark")
 fig.show()
 
 # --- PHASE 3: TRAINING THE QUANTUM BRAIN ---
-print("🧠 TRAINING IN PROGRESS...")
+print("TRAINING IN PROGRESS...")
 losses = []
 
 for epoch in range(20):
@@ -194,10 +194,10 @@ plt.ylabel("Error")
 plt.grid(True, alpha=0.3)
 plt.show()
 
-print("✅ MODEL TRAINED.")
+print("MODEL TRAINED.")
 
 # --- PHASE 4: LIVE QUANTUM CLASSIFIER ---
-print("🔴 LIVE PREDICTION MODE (Run cell again to take new photo)")
+print("LIVE PREDICTION MODE (Run cell again to take new photo)")
 
 try:
     filename = take_photo()
@@ -210,11 +210,11 @@ try:
         prediction = model(data).item()
 
 
-    print(f"\n🤖 QUANTUM SCORE: {prediction:.4f}")
+    print(f"\nQUANTUM SCORE: {prediction:.4f}")
     if prediction < 0.5:
-        print("👉 PREDICTION: CLASS 0 (Face)")
+        print("PREDICTION: CLASS 0 (Face)")
     else:
-        print("👉 PREDICTION: CLASS 1 (Hand/Other)")
+        print("PREDICTION: CLASS 1 (Hand/Other)")
 
 except Exception as e:
     print(f"Error: {e}")
@@ -239,7 +239,7 @@ def take_photo(filename='quantum_dashboard.jpg', quality=0.8):
     async function takePhoto(quality) {
       const div = document.createElement('div');
       const btn = document.createElement('button');
-      btn.textContent = '📸 CAPTURE DASHBOARD';
+      btn.textContent = 'CAPTURE DASHBOARD';
       btn.style.background = '#00ff00'; btn.style.color = 'black';
       btn.style.fontSize = '20px'; btn.style.padding = '10px';
       div.appendChild(btn);
@@ -277,7 +277,7 @@ def feature_circuit(inputs):
 try:
     # A. Capture
     filename = take_photo()
-    print("✅ Processing Quantum Data (Approx 45s)...")
+    print("Processing Quantum Data (Approx 45s)...")
 
     img_raw = cv2.imread(filename, cv2.IMREAD_GRAYSCALE)
     img_tiny = cv2.resize(img_raw, (28, 28))  # For 2D Heatmap
@@ -354,7 +354,7 @@ from IPython.display import display, Javascript
 from google.colab.output import eval_js
 from base64 import b64decode
 
-print("⚛️ INITIALIZING HIGH-DENSITY SCANNER...")
+print("INITIALIZING HIGH-DENSITY SCANNER...")
 
 # 1. CAMERA
 def take_photo(filename='quantum_input.jpg', quality=0.8):
@@ -401,7 +401,7 @@ def feature_circuit(inputs):
 try:
     # Capture
     filename = take_photo()
-    print("✅ Captured. Generating Dense Dataset...")
+    print("Captured. Generating Dense Dataset...")
 
     img = cv2.imread(filename, cv2.IMREAD_GRAYSCALE)
     img_small = cv2.resize(img, (100, 100)) # Higher resolution (100x100)
@@ -471,9 +471,9 @@ else:
                 fixed_name = f"fixed_{nb_file}"
                 with open(fixed_name, 'w', encoding='utf-8') as f:
                     json.dump(data, f)
-                print(f"✅ Success! Fixed version created: {fixed_name}")
+                print(f"Success! Fixed version created: {fixed_name}")
             else:
-                print(f"ℹ️ {nb_file} didn't have the widget error. No changes needed.")
+                print(f"{nb_file} didn't have the widget error. No changes needed.")
 
         except Exception as e:
-            print(f"❌ Could not process {nb_file}: {e}")
+            print(f" Could not process {nb_file}: {e}")
